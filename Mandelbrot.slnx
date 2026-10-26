@@ -2,7 +2,6 @@
   <Configurations>
     <Platform Name="Any CPU" />
     <Platform Name="x64" />
-    <Platform Name="x86" />
   </Configurations>
   <Project Path="MadelTests/MadelTests.vcxproj" Id="df39d695-5f38-4ef6-874f-1f1a72e69270" />
   <Project Path="MandelApp/MandelApp.csproj">
