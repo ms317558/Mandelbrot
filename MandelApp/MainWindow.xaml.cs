@@ -19,6 +19,7 @@ namespace MandelApp
         public MainWindow()
         {
             InitializeComponent();
+
         }
     }
 }

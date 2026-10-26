@@ -4,7 +4,10 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="MandelApp/MandelApp.csproj" />
+  <Project Path="MadelTests/MadelTests.vcxproj" Id="df39d695-5f38-4ef6-874f-1f1a72e69270" />
+  <Project Path="MandelApp/MandelApp.csproj">
+    <BuildDependency Project="MandelCore/MandelCore.vcxproj" />
+  </Project>
   <Project Path="MandelCore/MandelCore.vcxproj" Id="97899250-5879-4525-9a7d-7b3af931076c" />
   <Project Path="MandelTestCpp/MandelTestCpp.vcxproj" Id="f7d565dc-3c18-418f-a83f-4d31949f20da" />
 </Solution>
