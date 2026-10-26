@@ -3,4 +3,7 @@
   <ItemGroup>
     <ClCompile Include="mandel.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="mandel.h" />
+  </ItemGroup>
 </Project>
