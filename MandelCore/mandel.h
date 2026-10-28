@@ -6,4 +6,6 @@
 #endif
 extern "C" {
 	MANDELCORE_API void RenderMandelbrotCpp(int* buffer, int width, int height, double xMin, double xMax, double yMin, int maxIter);
+	// Implemented in mandel.asm (x64, scalar SSE2), exported via mandel.def. Same contract as the C++ version.
+	MANDELCORE_API void RenderMandelbrotAsm(int* buffer, int width, int height, double xMin, double xMax, double yMin, int maxIter);
 }

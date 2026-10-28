@@ -117,6 +117,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>mandel.def</ModuleDefinitionFile>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -136,6 +137,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>mandel.def</ModuleDefinitionFile>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -146,6 +148,17 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="mandel.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- x64-only: the Win32 configurations can't assemble 64-bit code -->
+    <MASM Include="mandel.asm">
+      <!-- mandel.cpp already produces mandel.obj; a second mandel.obj would be silently dropped (LNK4042) -->
+      <ObjectFileName>$(IntDir)mandel_asm.obj</ObjectFileName>
+      <ExcludedFromBuild Condition="'$(Platform)'=='Win32'">true</ExcludedFromBuild>
+    </MASM>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="mandel.def" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
