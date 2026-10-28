@@ -28,10 +28,20 @@ namespace MandelApp
                 double step = (xMax - xMin) / (W - 1);
                 double yMin = -step * (H - 1) / 2;
 
+                // Pick the implementation on the UI thread (controls can't be read from Task.Run).
+                bool useAsm = AsmRadio.IsChecked == true;
+                string label = useAsm ? "ASM" : "C++";
+
                 // Run the native call on a background thread so the window stays responsive.
                 var iterations = new int[W * H];
                 var sw = Stopwatch.StartNew();
-                await Task.Run(() => NativeMethods.RenderMandelbrotCpp(iterations, W, H, xMin, xMax, yMin, MaxIter));
+                await Task.Run(() =>
+                {
+                    if (useAsm)
+                        NativeMethods.RenderMandelbrotAsm(iterations, W, H, xMin, xMax, yMin, MaxIter);
+                    else
+                        NativeMethods.RenderMandelbrotCpp(iterations, W, H, xMin, xMax, yMin, MaxIter);
+                });
                 sw.Stop();
 
                 var pixels = new int[W * H];
@@ -42,7 +52,7 @@ namespace MandelApp
                 bmp.WritePixels(new Int32Rect(0, 0, W, H), pixels, W * 4, 0);
                 FractalImage.Source = bmp;
 
-                StatusText.Text = $"C++: {sw.ElapsedMilliseconds} ms";
+                StatusText.Text = $"{label}: {sw.ElapsedMilliseconds} ms";
             }
             catch (Exception ex)
             {

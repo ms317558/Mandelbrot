@@ -15,5 +15,11 @@ namespace MandelApp
         internal static extern void RenderMandelbrotCpp(
             int[] buffer, int width, int height,
             double xMin, double xMax, double yMin, int maxIter);
+
+        // Same signature, implemented in mandel.asm (exported via mandel.def).
+        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+        internal static extern void RenderMandelbrotAsm(
+            int[] buffer, int width, int height,
+            double xMin, double xMax, double yMin, int maxIter);
     }
 }

@@ -1,0 +1,6 @@
+; Exports that can't use __declspec(dllexport) because they are written in MASM.
+; RenderMandelbrotCpp is exported by __declspec(dllexport) in mandel.h - listing it
+; here too would export it twice (LNK4197).
+LIBRARY MandelCore
+EXPORTS
+    RenderMandelbrotAsm
