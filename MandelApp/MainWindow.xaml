@@ -14,9 +14,18 @@
             <RadioButton x:Name="Avx2Radio" Content="ASM AVX2" GroupName="Impl" Margin="8,0,0,0" VerticalAlignment="Center"/>
             <ComboBox x:Name="ViewBox" DisplayMemberPath="Name" Margin="12,0,0,0" Width="220" VerticalAlignment="Center" ToolTip="Area of the set to render"/>
             <ComboBox x:Name="PaletteBox" DisplayMemberPath="Name" Margin="8,0,0,0" Width="120" VerticalAlignment="Center" ToolTip="Colour palette" SelectionChanged="PaletteBox_SelectionChanged"/>
-            <ComboBox x:Name="IterBox" Margin="8,0,0,0" Width="70" VerticalAlignment="Center" ToolTip="Maximum iterations per pixel"/>
-            <TextBlock x:Name="StatusText" Margin="12,0" VerticalAlignment="Center"/>
+            <ComboBox x:Name="IterBox" Margin="8,0,0,0" Width="70" VerticalAlignment="Center" ToolTip="Maximum iterations per pixel"/>            <TextBlock x:Name="StatusText" Margin="12,0" VerticalAlignment="Center"/>
         </StackPanel>
-        <Image x:Name="FractalImage" Stretch="Uniform"/>
+        <!-- The point under the mouse cursor -->
+        <TextBlock x:Name="PointText" DockPanel.Dock="Bottom" Margin="8,0,8,6" FontFamily="Consolas"/>
+        <!-- Image and axes live on one fixed-size canvas (image = 800x600 units, one per pixel),
+             and the Viewbox scales them together, so the ticks always line up with the pixels. -->
+        <Viewbox Stretch="Uniform">
+            <Canvas Width="920" Height="660">
+                <Image x:Name="FractalImage" Canvas.Left="100" Canvas.Top="10" Width="800" Height="600"
+                       MouseMove="FractalImage_MouseMove" MouseLeave="FractalImage_MouseLeave"/>
+                <Canvas x:Name="AxesCanvas"/>
+            </Canvas>
+        </Viewbox>
     </DockPanel>
 </Window>
