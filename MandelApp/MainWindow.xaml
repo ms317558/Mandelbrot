@@ -5,14 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MandelApp"
         mc:Ignorable="d"
-        Title="Mandelbrot" Height="700" Width="900">
+        Title="Mandelbrot" Height="700" Width="1000">
     <DockPanel>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8">
             <Button x:Name="RenderButton" Content="Render" Padding="12,4" Click="RenderButton_Click"/>
             <RadioButton x:Name="CppRadio" Content="C++" GroupName="Impl" IsChecked="True" Margin="12,0,0,0" VerticalAlignment="Center"/>
             <RadioButton x:Name="AsmRadio" Content="ASM" GroupName="Impl" Margin="8,0,0,0" VerticalAlignment="Center"/>
             <RadioButton x:Name="Avx2Radio" Content="ASM AVX2" GroupName="Impl" Margin="8,0,0,0" VerticalAlignment="Center"/>
-            <RadioButton x:Name="Avx512Radio" Content="ASM AVX-512" GroupName="Impl" Margin="8,0,0,0" VerticalAlignment="Center"/>
+            <ComboBox x:Name="ViewBox" DisplayMemberPath="Name" Margin="12,0,0,0" Width="220" VerticalAlignment="Center" ToolTip="Area of the set to render"/>
+            <ComboBox x:Name="PaletteBox" DisplayMemberPath="Name" Margin="8,0,0,0" Width="120" VerticalAlignment="Center" ToolTip="Colour palette" SelectionChanged="PaletteBox_SelectionChanged"/>
+            <ComboBox x:Name="IterBox" Margin="8,0,0,0" Width="70" VerticalAlignment="Center" ToolTip="Maximum iterations per pixel"/>
             <TextBlock x:Name="StatusText" Margin="12,0" VerticalAlignment="Center"/>
         </StackPanel>
         <Image x:Name="FractalImage" Stretch="Uniform"/>
