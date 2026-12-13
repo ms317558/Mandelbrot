@@ -1,5 +1,7 @@
 ﻿using System.Diagnostics;
+using System.Runtime.Intrinsics.X86;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -15,6 +17,18 @@ namespace MandelApp
         public MainWindow()
         {
             InitializeComponent();
+
+            // Running AVX code on a CPU without it kills the process (illegal instruction,
+            // not a catchable exception), so unsupported options can't be picked at all.
+            SetSupported(Avx2Radio, Avx2.IsSupported);
+            SetSupported(Avx512Radio, Avx512F.IsSupported);
+        }
+
+        private static void SetSupported(RadioButton radio, bool supported)
+        {
+            radio.IsEnabled = supported;
+            if (!supported)
+                radio.ToolTip = "Not supported by this CPU";
         }
 
         private async void RenderButton_Click(object sender, RoutedEventArgs e)
@@ -29,19 +43,17 @@ namespace MandelApp
                 double yMin = -step * (H - 1) / 2;
 
                 // Pick the implementation on the UI thread (controls can't be read from Task.Run).
-                bool useAsm = AsmRadio.IsChecked == true;
-                string label = useAsm ? "ASM" : "C++";
+                // All renderers share one signature, so the choice is just a label and a function.
+                (string label, Action<int[], int, int, double, double, double, int> render) =
+                    Avx512Radio.IsChecked == true ? ("ASM AVX-512", NativeMethods.RenderMandelbrotAvx512) :
+                    Avx2Radio.IsChecked == true ? ("ASM AVX2", NativeMethods.RenderMandelbrotAvx2) :
+                    AsmRadio.IsChecked == true ? ("ASM", NativeMethods.RenderMandelbrotAsm) :
+                    ("C++", (Action<int[], int, int, double, double, double, int>)NativeMethods.RenderMandelbrotCpp);
 
                 // Run the native call on a background thread so the window stays responsive.
                 var iterations = new int[W * H];
                 var sw = Stopwatch.StartNew();
-                await Task.Run(() =>
-                {
-                    if (useAsm)
-                        NativeMethods.RenderMandelbrotAsm(iterations, W, H, xMin, xMax, yMin, MaxIter);
-                    else
-                        NativeMethods.RenderMandelbrotCpp(iterations, W, H, xMin, xMax, yMin, MaxIter);
-                });
+                await Task.Run(() => render(iterations, W, H, xMin, xMax, yMin, MaxIter));
                 sw.Stop();
 
                 var pixels = new int[W * H];

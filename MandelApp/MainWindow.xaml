@@ -11,6 +11,8 @@
             <Button x:Name="RenderButton" Content="Render" Padding="12,4" Click="RenderButton_Click"/>
             <RadioButton x:Name="CppRadio" Content="C++" GroupName="Impl" IsChecked="True" Margin="12,0,0,0" VerticalAlignment="Center"/>
             <RadioButton x:Name="AsmRadio" Content="ASM" GroupName="Impl" Margin="8,0,0,0" VerticalAlignment="Center"/>
+            <RadioButton x:Name="Avx2Radio" Content="ASM AVX2" GroupName="Impl" Margin="8,0,0,0" VerticalAlignment="Center"/>
+            <RadioButton x:Name="Avx512Radio" Content="ASM AVX-512" GroupName="Impl" Margin="8,0,0,0" VerticalAlignment="Center"/>
             <TextBlock x:Name="StatusText" Margin="12,0" VerticalAlignment="Center"/>
         </StackPanel>
         <Image x:Name="FractalImage" Stretch="Uniform"/>

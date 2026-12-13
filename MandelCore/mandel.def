@@ -4,3 +4,5 @@
 LIBRARY MandelCore
 EXPORTS
     RenderMandelbrotAsm
+    RenderMandelbrotAvx2
+    RenderMandelbrotAvx512

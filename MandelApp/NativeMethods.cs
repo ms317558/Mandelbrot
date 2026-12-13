@@ -21,5 +21,17 @@ namespace MandelApp
         internal static extern void RenderMandelbrotAsm(
             int[] buffer, int width, int height,
             double xMin, double xMax, double yMin, int maxIter);
+
+        // Vector versions (mandel_avx2.asm / mandel_avx512.asm). Call only when the CPU supports
+        // AVX2 / AVX-512F (System.Runtime.Intrinsics.X86.Avx2 / Avx512F .IsSupported).
+        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+        internal static extern void RenderMandelbrotAvx2(
+            int[] buffer, int width, int height,
+            double xMin, double xMax, double yMin, int maxIter);
+
+        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+        internal static extern void RenderMandelbrotAvx512(
+            int[] buffer, int width, int height,
+            double xMin, double xMax, double yMin, int maxIter);
     }
 }
